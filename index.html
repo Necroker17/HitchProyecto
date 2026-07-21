@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hitch Mindset — Memorando de Inversión</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0908;
+    --panel:#151210;
+    --panel-2:#1c1815;
+    --line:#2c2620;
+    --gold:#c9a24b;
+    --gold-dim:#8a723a;
+    --vino:#7a2331;
+    --vino-soft:#3a1419;
+    --cream:#f3ead8;
+    --cream-dim:#a89e8c;
+    --cream-faint:#6e6658;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--black);color:var(--cream);font-family:'Barlow',sans-serif;}
+  h1,h2,h3,h4,.display{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.04em;}
+  a{color:var(--gold);}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 120px;}
+
+  .stitch-thick{
+    height:2px;
+    background-image:linear-gradient(90deg, var(--gold) 0 8px, transparent 8px 16px);
+    background-size:16px 2px;
+    background-repeat:repeat-x;
+  }
+
+  header.hero{
+    padding:64px 24px 40px;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(201,162,75,0.10), transparent 55%),
+      radial-gradient(ellipse at 90% 0%, rgba(122,35,49,0.18), transparent 50%),
+      var(--black);
+  }
+  .hero-inner{max-width:1080px;margin:0 auto;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:0.22em;
+    color:var(--gold);text-transform:uppercase;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);}
+  h1.title{font-size:56px;font-weight:800;line-height:0.98;color:var(--cream);margin:0 0 8px;}
+  h1.title span{color:var(--gold);}
+  .subtitle{font-family:'Barlow',sans-serif;font-size:17px;color:var(--cream-dim);max-width:640px;margin:0 0 30px;font-weight:400;}
+
+  .ask-box{
+    border:1px solid var(--gold-dim);
+    background:linear-gradient(160deg, var(--panel-2), var(--panel) 70%);
+    padding:28px 30px;
+    margin-top:8px;
+    display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;
+  }
+  .ask-box .ask-label{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:0.18em;color:var(--cream-dim);text-transform:uppercase;}
+  .ask-box .ask-amount{font-family:'Barlow Condensed',sans-serif;font-size:46px;font-weight:800;color:var(--gold);}
+  .ask-box .ask-desc{font-size:14px;color:var(--cream-dim);max-width:380px;line-height:1.55;}
+
+  nav.toc{
+    display:flex;flex-wrap:wrap;gap:8px;
+    margin:34px 0 0;padding:0;
+  }
+  nav.toc a{
+    font-family:'Barlow Condensed',sans-serif;font-size:13.5px;letter-spacing:0.05em;
+    text-decoration:none;color:var(--cream-dim);
+    border:1px solid var(--line);padding:7px 14px;
+    text-transform:uppercase;transition:all .15s ease;
+  }
+  nav.toc a:hover{color:var(--gold);border-color:var(--gold-dim);}
+
+  section{padding:56px 0 8px;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .sec-tab{
+    display:flex;align-items:baseline;gap:16px;margin-bottom:6px;
+  }
+  .sec-num{
+    font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;
+    color:var(--black);background:var(--gold);padding:3px 10px;letter-spacing:0.08em;
+  }
+  .badge{
+    font-family:'Barlow Condensed',sans-serif;font-size:11.5px;letter-spacing:0.1em;
+    padding:3px 9px;text-transform:uppercase;font-weight:700;
+  }
+  .badge-note{background:#2a2313;color:var(--gold);border:1px solid var(--gold-dim);}
+
+  h2.sec-title{font-size:34px;font-weight:700;color:var(--cream);margin:6px 0 4px;}
+  .sec-desc{color:var(--cream-dim);font-size:15px;max-width:700px;margin:0 0 26px;line-height:1.6;}
+
+  table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14.5px;}
+  thead th{
+    font-family:'Barlow Condensed',sans-serif;font-size:12.5px;letter-spacing:0.1em;
+    text-transform:uppercase;color:var(--gold);text-align:left;
+    padding:10px 14px;border-bottom:1px solid var(--gold-dim);font-weight:600;
+  }
+  thead th.num{text-align:right;}
+  tbody td{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--cream-dim);}
+  tbody td.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--cream);}
+  tbody tr:hover td{background:rgba(201,162,75,0.04);}
+  tbody tr.total td{
+    border-top:1px solid var(--gold-dim);border-bottom:none;
+    color:var(--cream);font-weight:700;
+  }
+  tbody tr.total td.num{color:var(--gold);font-size:16px;}
+  tbody tr.subtotal td{color:var(--cream);font-weight:600;background:rgba(255,255,255,0.02);}
+
+  .card{background:var(--panel);border:1px solid var(--line);padding:24px 26px;margin-bottom:20px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr;} h1.title{font-size:38px;} .ask-box{flex-direction:column;align-items:flex-start;}}
+
+  .foot-note{font-size:13px;color:var(--cream-faint);line-height:1.6;margin-top:10px;}
+  .pill{
+    display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:12px;
+    letter-spacing:0.08em;color:var(--cream-faint);border:1px solid var(--line);
+    padding:2px 8px;margin-right:6px;text-transform:uppercase;
+  }
+
+  details{margin:8px 0 20px;}
+  details summary{
+    cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:14px;letter-spacing:0.06em;
+    color:var(--gold);padding:12px 16px;background:var(--panel);border:1px solid var(--line);
+    text-transform:uppercase;list-style:none;
+  }
+  details summary::-webkit-details-marker{display:none;}
+  details summary::before{content:"+ ";}
+  details[open] summary::before{content:"– ";}
+  details .inner{padding:18px 4px 4px;}
+
+  .city-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:20px 0;}
+  @media (max-width:760px){.city-grid{grid-template-columns:repeat(2,1fr);}}
+  .city-card{border:1px solid var(--line);padding:18px 14px;text-align:center;background:var(--panel);}
+  .city-card .n{font-family:'Barlow Condensed',sans-serif;font-size:38px;font-weight:800;color:var(--gold);line-height:1;}
+  .city-card .c{font-size:13px;color:var(--cream-dim);margin-top:6px;text-transform:uppercase;letter-spacing:0.05em;}
+
+  .total-hero{
+    background:linear-gradient(160deg, var(--panel-2), var(--panel) 70%);
+    border:1px solid var(--gold-dim);
+    padding:40px 36px;text-align:center;margin:20px 0 30px;
+  }
+  .total-hero .label{font-family:'Barlow Condensed',sans-serif;font-size:14px;letter-spacing:0.2em;color:var(--cream-dim);text-transform:uppercase;}
+  .total-hero .amount{font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:800;color:var(--gold);margin:10px 0;}
+  .total-hero .sub{font-size:13.5px;color:var(--cream-faint);max-width:560px;margin:0 auto;line-height:1.6;}
+
+  footer{padding:40px 24px;text-align:center;color:var(--cream-faint);font-size:12.5px;}
+
+  .slider-row{margin-bottom:26px;}
+  .slider-row:last-child{margin-bottom:0;}
+  .slider-label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font-size:14px;color:var(--cream-dim);}
+  .slider-value{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--gold);}
+  .slider-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--cream-faint);margin-top:4px;}
+  input.mult-slider{
+    -webkit-appearance:none;appearance:none;
+    width:100%;height:6px;border-radius:3px;outline:none;cursor:pointer;
+    background:var(--line);
+  }
+  input.mult-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:20px;height:20px;border-radius:50%;
+    background:var(--gold);border:3px solid var(--black);
+    box-shadow:0 0 0 1px var(--gold-dim);cursor:pointer;
+  }
+  input.mult-slider::-moz-range-thumb{
+    width:20px;height:20px;border-radius:50%;
+    background:var(--gold);border:3px solid var(--black);
+    box-shadow:0 0 0 1px var(--gold-dim);cursor:pointer;
+  }
+  input.mult-slider::-moz-range-track{height:6px;border-radius:3px;background:var(--line);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Hitch Mindset · Memorando de inversión</div>
+    <h1 class="title">PROYECTO <span>HITCH</span></h1>
+    <p class="subtitle">Plan de inversión para consolidar la operación de Hitch Mindset: producción propia, catálogo de marca, alianzas estratégicas y expansión comercial en Colombia.</p>
+
+    <div class="ask-box">
+      <div>
+        <div class="ask-label">Capital requerido</div>
+        <div class="ask-amount">$441.204.050 COP</div>
+      </div>
+      <div class="ask-desc">Cubre sistema de producción propio, catálogo de marca, la alianza Hitch x Wolf, showroom, expansión a 15 puntos de venta y el sistema de marketing.</div>
+    </div>
+
+    <nav class="toc">
+      <a href="#resumen">Resumen ejecutivo</a>
+      <a href="#produccion">Sistema de producción</a>
+      <a href="#wolf">Hitch x Wolf</a>
+      <a href="#colecciones">Colecciones</a>
+      <a href="#basica">Línea básica</a>
+      <a href="#showroom">Showroom</a>
+      <a href="#stands">Stands</a>
+      <a href="#marketing">Marketing</a>
+      <a href="#total">Uso de fondos</a>
+      <a href="#tienda">Fase futura</a>
+      <a href="#retorno">Retorno esperado</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- RESUMEN EJECUTIVO -->
+  <section id="resumen">
+    <h2 class="sec-title">Resumen ejecutivo</h2>
+    <p class="sec-desc">Hitch Mindset es una marca colombiana de ropa deportiva premium para hombres y mujeres que entienden el entrenamiento como una forma de vida. No competimos por precio ni por volumen: construimos prendas técnicas, únicas, con una identidad visual que no se parece a nada más en el mercado.</p>
+    <p class="sec-desc">Se presentan los siete pilares de inversión que consolidan esa operación: manufactura, catálogo permanente, alianzas estratégicas de marca, colecciones, expansión comercial física y digital.</p>
+
+    <table>
+      <thead>
+        <tr><th>Pilar</th><th>Descripción</th><th class="num">Inversión (COP)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Sistema de Producción</td><td>Maquinaria de fábrica propia + equipo de trabajo</td><td class="num">$125.590.000</td></tr>
+        <tr><td>Colección Hitch x Wolf</td><td>Alianza estratégica de marca, 1 drop de 30 unidades por producto</td><td class="num">$56.739.600</td></tr>
+        <tr><td>Colecciones propias Hitch</td><td>Gangsta Life + Hitch Woman</td><td class="num">$58.605.850</td></tr>
+        <tr><td>Línea Básica</td><td>Catálogo permanente — hombre, mujer y accesorios</td><td class="num">$69.768.600</td></tr>
+        <tr><td>Showroom Sabaneta 34</td><td>Espacio insignia de marca, Medellín</td><td class="num">$51.000.000</td></tr>
+        <tr><td>Stands Hitch</td><td>15 puntos de venta en 5 ciudades</td><td class="num">$30.000.000</td></tr>
+        <tr><td>Sistema de Marketing</td><td>Equipo, producción de contenido y herramientas de IA</td><td class="num">$49.500.000</td></tr>
+        <tr class="total"><td colspan="2">Capital total requerido</td><td class="num">$441.204.050</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SISTEMA DE PRODUCCIÓN -->
+  <section id="produccion">
+    <div class="sec-tab"><span class="sec-num">01</span></div>
+    <h2 class="sec-title">Sistema de Producción</h2>
+    <p class="sec-desc">Manufactura propia: la base operativa que le da a Hitch Mindset control total sobre calidad, tiempos de entrega y costo por unidad, sin depender de talleres externos.</p>
+
+    <div class="total-hero" style="padding:28px 30px;margin-bottom:28px;">
+      <div class="label">Inversión total del sistema de producción</div>
+      <div class="amount" style="font-size:44px;">$125.590.000</div>
+      <div class="sub">Maquinaria ($64.000.000) + equipo de trabajo a 3 meses ($61.590.000)</div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h4 style="color:var(--gold);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;font-size:15px;margin-bottom:12px;">Maquinaria de fábrica</h4>
+        <table>
+          <thead><tr><th>Ítem</th><th class="num">Monto</th></tr></thead>
+          <tbody>
+            <tr><td>Cortadora láser</td><td class="num">$6.000.000</td></tr>
+            <tr><td>Flaximer</td><td class="num">$12.000.000</td></tr>
+            <tr><td>Enrresortadora</td><td class="num">$3.000.000</td></tr>
+            <tr><td>Fileteadora mecatrónica</td><td class="num">$3.000.000</td></tr>
+            <tr><td>Collarín mecatrónica</td><td class="num">$4.000.000</td></tr>
+            <tr><td>Impresora de sublimación</td><td class="num">$3.000.000</td></tr>
+            <tr><td>Adecuaciones y accesorios</td><td class="num">$5.000.000</td></tr>
+            <tr><td>Termofijadora 1x1m</td><td class="num">$10.000.000</td></tr>
+            <tr><td>Bordadora 1 cabeza</td><td class="num">$18.000.000</td></tr>
+            <tr class="total"><td>Total maquinaria</td><td class="num">$64.000.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h4 style="color:var(--gold);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;font-size:15px;margin-bottom:12px;">Equipo de trabajo — nómina mensual</h4>
+        <table>
+          <thead><tr><th>Persona / rol</th><th class="num">Mensual</th></tr></thead>
+          <tbody>
+            <tr><td>Confeccionista principal</td><td class="num">$2.530.000</td></tr>
+            <tr><td>3 operarios de confección</td><td class="num">$6.000.000</td></tr>
+            <tr><td>Diseñador y CEO</td><td class="num">$2.000.000</td></tr>
+            <tr><td>Cortador láser</td><td class="num">$2.000.000</td></tr>
+            <tr><td>Cortador de tela</td><td class="num">$2.000.000</td></tr>
+            <tr><td>Producción y ventas</td><td class="num">$2.000.000</td></tr>
+            <tr><td>Pegado de logos</td><td class="num">$2.000.000</td></tr>
+            <tr><td>Administración</td><td class="num">$2.000.000</td></tr>
+            <tr class="subtotal"><td>Subtotal mensual</td><td class="num">$20.530.000</td></tr>
+            <tr class="total"><td>Total × 3 meses</td><td class="num">$61.590.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- HITCH X WOLF -->
+  <section id="wolf">
+    <div class="sec-tab"><span class="sec-num">02</span></div>
+    <h2 class="sec-title">Colección Hitch x Wolf</h2>
+    <p class="sec-desc">Alianza estratégica 1 solo drop de 30 unidades, sobre el mismo catálogo combinado de 22 referencias.</p>
+
+    <details open>
+      <summary>Drop único — Total $56.739.600</summary>
+      <div class="inner">
+        <table>
+          <thead><tr><th>Producto</th><th class="num">Costo unitario</th><th class="num">Total (×30)</th></tr></thead>
+          <tbody>
+            <tr><td>Sudadera antifluido Hombre</td><td class="num">$123.510</td><td class="num">$3.705.300</td></tr>
+            <tr><td>Sudadera antifluido Mujer</td><td class="num">$123.510</td><td class="num">$3.705.300</td></tr>
+            <tr><td>Chaqueta crop top Dama</td><td class="num">$136.500</td><td class="num">$4.095.000</td></tr>
+            <tr><td>Chaqueta antifluido Hombre</td><td class="num">$167.450</td><td class="num">$5.023.500</td></tr>
+            <tr><td>Pantaloneta Hombre</td><td class="num">$65.450</td><td class="num">$1.963.500</td></tr>
+            <tr><td>Short de licra Dama</td><td class="num">$44.850</td><td class="num">$1.345.500</td></tr>
+            <tr><td>Camiseta Survival Premium</td><td class="num">$66.050</td><td class="num">$1.981.500</td></tr>
+            <tr><td>Esqueleto cerrado</td><td class="num">$56.250</td><td class="num">$1.687.500</td></tr>
+            <tr><td>Pantaloneta Mujer</td><td class="num">$74.250</td><td class="num">$2.227.500</td></tr>
+            <tr><td>Licra de Hombre</td><td class="num">$54.250</td><td class="num">$1.627.500</td></tr>
+            <tr><td>Saco capota Hombre</td><td class="num">$136.020</td><td class="num">$4.080.600</td></tr>
+            <tr><td>Sudadera Burda Hombre</td><td class="num">$96.510</td><td class="num">$2.895.300</td></tr>
+            <tr><td>Esqueleto oversize</td><td class="num">$76.400</td><td class="num">$2.292.000</td></tr>
+            <tr><td>Camiseta oversize</td><td class="num">$61.110</td><td class="num">$1.833.300</td></tr>
+            <tr><td>Saco Mujer capota</td><td class="num">$112.550</td><td class="num">$3.376.500</td></tr>
+            <tr><td>Sudadera Burda Mujer</td><td class="num">$83.660</td><td class="num">$2.509.800</td></tr>
+            <tr><td>Guantes</td><td class="num">$18.000</td><td class="num">$540.000</td></tr>
+            <tr><td>Bolso capacazón</td><td class="num">$84.000</td><td class="num">$2.520.000</td></tr>
+            <tr><td>Bandana</td><td class="num">$65.000</td><td class="num">$1.950.000</td></tr>
+            <tr><td>Gorra</td><td class="num">$65.000</td><td class="num">$1.950.000</td></tr>
+            <tr><td>Set de tops (variante 1)</td><td class="num">$90.500</td><td class="num">$2.715.000</td></tr>
+            <tr><td>Set de tops (variante 2)</td><td class="num">$90.500</td><td class="num">$2.715.000</td></tr>
+            <tr class="total"><td colspan="2">Total Colección Hitch x Wolf</td><td class="num">$56.739.600</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- COLECCIONES PROPIAS -->
+  <section id="colecciones">
+    <div class="sec-tab"><span class="sec-num">03</span></div>
+    <h2 class="sec-title">Colecciones propias Hitch</h2>
+    <p class="sec-desc">Colecciones de marca dentro del alcance del proyecto.</p>
+
+    <details open>
+      <summary>Colección "Gangsta Life" (Hombre, 15 unidades c/u) — Total $29.795.350</summary>
+      <div class="inner">
+        <table>
+          <thead><tr><th>Producto</th><th class="num">Costo unitario</th><th class="num">Total (×15)</th></tr></thead>
+          <tbody>
+            <tr><td>Track suit 1</td><td class="num">$290.950</td><td class="num">$4.364.250</td></tr>
+            <tr><td>Track suit 2</td><td class="num">$290.950</td><td class="num">$4.364.250</td></tr>
+            <tr><td>Track suit 3</td><td class="num">$290.950</td><td class="num">$4.364.250</td></tr>
+            <tr><td>Track suit 4</td><td class="num">$260.150</td><td class="num">$3.902.250</td></tr>
+            <tr><td>Camiseta NFL 1</td><td class="num">$88.900</td><td class="num">$1.333.500</td></tr>
+            <tr><td>Camiseta NFL 2</td><td class="num">$88.900</td><td class="num">$1.333.500</td></tr>
+            <tr><td>Camiseta oversize</td><td class="num">$61.110</td><td class="num">$916.650</td></tr>
+            <tr><td>Esqueleto oversize</td><td class="num">$76.400</td><td class="num">$1.146.000</td></tr>
+            <tr><td>Bermuda urbana</td><td class="num">$78.400</td><td class="num">$1.176.000</td></tr>
+            <tr><td>T-shirt cuello tortuga</td><td class="num">$49.900</td><td class="num">$748.500</td></tr>
+            <tr><td>T-shirt slim</td><td class="num">$47.500</td><td class="num">$712.500</td></tr>
+            <tr><td>Esqueleto VIP</td><td class="num">$42.300</td><td class="num">$634.500</td></tr>
+            <tr><td>Oversize cuello deportivo</td><td class="num">$69.900</td><td class="num">$1.048.500</td></tr>
+            <tr><td>Balaclava</td><td class="num">$42.000</td><td class="num">$630.000</td></tr>
+            <tr><td>Gorra</td><td class="num">$62.000</td><td class="num">$930.000</td></tr>
+            <tr><td>Maleta "Jordan"</td><td class="num">$150.000</td><td class="num">$2.250.000</td></tr>
+            <tr class="total"><td colspan="2">Total Gangsta Life</td><td class="num">$29.795.350</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details open>
+      <summary>Colección "Hitch Woman" (30 unidades c/u) — Total $28.810.500</summary>
+      <div class="inner">
+        <table>
+          <thead><tr><th>Producto</th><th class="num">Costo unitario</th><th class="num">Total (×30)</th></tr></thead>
+          <tbody>
+            <tr><td>Track suit 1</td><td class="num">$260.150</td><td class="num">$7.804.500</td></tr>
+            <tr><td>Track suit 2</td><td class="num">$260.150</td><td class="num">$7.804.500</td></tr>
+            <tr><td>Licra bota campana</td><td class="num">$83.500</td><td class="num">$2.505.000</td></tr>
+            <tr><td>Licra ajustada</td><td class="num">$79.350</td><td class="num">$2.380.500</td></tr>
+            <tr><td>Blusa ajustada tiras</td><td class="num">$48.100</td><td class="num">$1.443.000</td></tr>
+            <tr><td>Camiseta crop top ajustada</td><td class="num">$53.100</td><td class="num">$1.593.000</td></tr>
+            <tr><td>Balaca</td><td class="num">$18.000</td><td class="num">$540.000</td></tr>
+            <tr><td>Bolso</td><td class="num">$130.000</td><td class="num">$3.900.000</td></tr>
+            <tr><td>Medias Anclas</td><td class="num">$28.000</td><td class="num">$840.000</td></tr>
+            <tr class="total"><td colspan="2">Total Hitch Woman</td><td class="num">$28.810.500</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <table>
+      <tbody><tr class="total"><td>Total colecciones propias</td><td class="num">$58.605.850</td></tr></tbody>
+    </table>
+  </section>
+
+  <!-- LINEA BASICA -->
+  <section id="basica">
+    <div class="sec-tab"><span class="sec-num">04</span></div>
+    <h2 class="sec-title">Productos línea básica</h2>
+    <p class="sec-desc">Catálogo permanente de la marca — hombre, mujer y accesorios. Consistencia · Estilo · Identidad. Escenario de producción: 30 unidades por referencia.</p>
+
+    <table>
+      <thead><tr><th>Escenario de producción</th><th class="num">Costo total (COP)</th></tr></thead>
+      <tbody>
+        <tr><td>Hacer 1 de cada referencia</td><td class="num">$2.325.620</td></tr>
+        <tr><td>Hacer 10</td><td class="num">$23.256.200</td></tr>
+        <tr><td>Hacer 20</td><td class="num">$46.512.400</td></tr>
+        <tr class="total"><td>Hacer 30 — escenario elegido</td><td class="num">$69.768.600</td></tr>
+      </tbody>
+    </table>
+
+    <details>
+      <summary>Ver catálogo completo y costos unitarios (hombre, mujer, accesorios)</summary>
+      <div class="inner">
+        <div class="grid2">
+          <div>
+            <h4 style="color:var(--gold);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;font-size:14px;margin-bottom:10px;">Hombre</h4>
+            <table>
+              <thead><tr><th>Prenda</th><th class="num">Costo</th></tr></thead>
+              <tbody>
+                <tr><td>Licra manga larga cuello tortuga</td><td class="num">$71.100</td></tr>
+                <tr><td>Camiseta Athletic manga larga</td><td class="num">$68.100</td></tr>
+                <tr><td>Camiseta Athletic manga larga cremallera</td><td class="num">$75.100</td></tr>
+                <tr><td>Camiseta Survival</td><td class="num">$66.050</td></tr>
+                <tr><td>Polo</td><td class="num">$62.100</td></tr>
+                <tr><td>Esqueleto cerrado</td><td class="num">$56.250</td></tr>
+                <tr><td>Camiseta Performance</td><td class="num">$51.900</td></tr>
+                <tr><td>Esqueleto entero</td><td class="num">$48.120</td></tr>
+                <tr><td>Licra Running</td><td class="num">$46.350</td></tr>
+                <tr><td>Pantaloneta corta</td><td class="num">$64.250</td></tr>
+                <tr><td>Pantaloneta Athletic Bond</td><td class="num">$62.250</td></tr>
+                <tr><td>Sudadera antifluido</td><td class="num">$91.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h4 style="color:var(--gold);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;font-size:14px;margin-bottom:10px;">Mujer</h4>
+            <table>
+              <thead><tr><th>Prenda</th><th class="num">Costo</th></tr></thead>
+              <tbody>
+                <tr><td>Camiseta manga larga ajustada</td><td class="num">$54.200</td></tr>
+                <tr><td>Camiseta crop top ajustada</td><td class="num">$45.100</td></tr>
+                <tr><td>Camiseta Athletic manga larga cremallera</td><td class="num">$68.100</td></tr>
+                <tr><td>Camiseta crop top manga larga</td><td class="num">$59.100</td></tr>
+                <tr><td>Blusa crop top de tiras</td><td class="num">$43.100</td></tr>
+                <tr><td>Top 2 piezas</td><td class="num">$53.100</td></tr>
+                <tr><td>Short licrado</td><td class="num">$44.850</td></tr>
+                <tr><td>Top X / cerrado / básico / cruzado / malla / tiras</td><td class="num">$40.000</td></tr>
+                <tr><td>Licra bota campana</td><td class="num">$73.350</td></tr>
+                <tr><td>Licra larga</td><td class="num">$69.350</td></tr>
+                <tr><td>Pantaloneta Bond</td><td class="num">$70.100</td></tr>
+                <tr><td>Sudadera lana</td><td class="num">$91.000</td></tr>
+                <tr><td>Blusa ajustada</td><td class="num">$38.100</td></tr>
+                <tr><td>Top strapple</td><td class="num">$32.100</td></tr>
+                <tr><td>Enterizo</td><td class="num">$68.100</td></tr>
+                <tr><td>Falda short</td><td class="num">$55.150</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <h4 style="color:var(--gold);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;font-size:14px;margin:16px 0 10px;">Accesorios</h4>
+        <table>
+          <thead><tr><th>Accesorio</th><th class="num">Costo</th></tr></thead>
+          <tbody>
+            <tr><td>Balaclava</td><td class="num">$34.000</td></tr>
+            <tr><td>Bandana</td><td class="num">$14.000</td></tr>
+            <tr><td>Medias</td><td class="num">$12.500</td></tr>
+            <tr><td>Gorra</td><td class="num">$62.000</td></tr>
+            <tr><td>Chaleco</td><td class="num">$88.000</td></tr>
+            <tr><td>Bolso capacazón</td><td class="num">$89.000</td></tr>
+            <tr><td>Balaca</td><td class="num">$14.000</td></tr>
+            <tr><td>Chaleco canguro</td><td class="num">$91.000</td></tr>
+            <tr><td>Canguro</td><td class="num">$80.000</td></tr>
+            <tr><td>Maleta grande</td><td class="num">$120.000</td></tr>
+            <tr><td>Manga compresión brazos</td><td class="num">$25.000</td></tr>
+            <tr><td>Manga compresión piernas</td><td class="num">$28.000</td></tr>
+            <tr><td>Bicera</td><td class="num">$41.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- SHOWROOM -->
+  <section id="showroom">
+    <div class="sec-tab"><span class="sec-num">05</span></div>
+    <h2 class="sec-title">Showroom Sabaneta 34</h2>
+    <p class="sec-desc">Espacio insignia de marca, piso 34, Medellín.</p>
+    <table>
+      <thead><tr><th>Rubro</th><th class="num">Monto (COP)</th></tr></thead>
+      <tbody>
+        <tr><td>Arriendo x 5 meses</td><td class="num">$15.000.000</td></tr>
+        <tr><td>Acabados de lujo</td><td class="num">$10.000.000</td></tr>
+        <tr><td>Iluminaciones de lujo</td><td class="num">$5.000.000</td></tr>
+        <tr><td>Mobiliario a medida</td><td class="num">$5.000.000</td></tr>
+        <tr><td>Adaptaciones y decoraciones</td><td class="num">$8.000.000</td></tr>
+        <tr><td>Mano de obra y detalles</td><td class="num">$8.000.000</td></tr>
+        <tr class="total"><td>Total inversión Showroom Sabaneta 34</td><td class="num">$51.000.000</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- STANDS -->
+  <section id="stands">
+    <div class="sec-tab"><span class="sec-num">06</span></div>
+    <h2 class="sec-title">Stands Hitch</h2>
+    <p class="sec-desc">Puntos de venta en comunidades fitness, distribuidos en 5 ciudades. Cada lanzamiento de la línea base se distribuye a cada stand para su venta.</p>
+
+    <div class="city-grid">
+      <div class="city-card"><div class="n">7</div><div class="c">Medellín</div></div>
+      <div class="city-card"><div class="n">3</div><div class="c">Pereira</div></div>
+      <div class="city-card"><div class="n">3</div><div class="c">Cali</div></div>
+      <div class="city-card"><div class="n">1</div><div class="c">Manizales</div></div>
+      <div class="city-card"><div class="n">1</div><div class="c">Ibagué</div></div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h4 style="color:var(--gold);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;font-size:14px;margin-bottom:10px;">Elementos por stand</h4>
+        <p class="sec-desc" style="margin:0;">Estantes flotantes · Estantes · Ganchos · Racks · Flautas · Barras · Pintura · Logos · Espejo · Mano de obra</p>
+      </div>
+      <div>
+        <h4 style="color:var(--gold);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;font-size:14px;margin-bottom:10px;">Inversión</h4>
+        <table>
+          <tbody>
+            <tr><td>Costo por stand</td><td class="num">$2.000.000</td></tr>
+            <tr class="total"><td>Total 15 stands</td><td class="num">$30.000.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKETING -->
+  <section id="marketing">
+    <div class="sec-tab"><span class="sec-num">07</span></div>
+    <h2 class="sec-title">Sistema de Marketing</h2>
+    <p class="sec-desc">Equipo de marketing interno + producción de contenido (cliperos, editores y camarógrafos) + stack de herramientas IA, a 3 meses.</p>
+
+    <table>
+      <thead><tr><th>Concepto</th><th class="num">Mensual</th><th class="num">Total × 3 meses</th></tr></thead>
+      <tbody>
+        <tr><td>Equipo de marketing (2 personas × $2.000.000)</td><td class="num">$4.000.000</td><td class="num">$12.000.000</td></tr>
+        <tr><td>Cliperos, editores y camarógrafos</td><td class="num">$10.000.000</td><td class="num">$30.000.000</td></tr>
+        <tr><td>Stack de herramientas IA</td><td class="num">$2.500.000</td><td class="num">$7.500.000</td></tr>
+        <tr class="total"><td colspan="2">Total Sistema de Marketing</td><td class="num">$49.500.000</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card">
+      <h4 style="margin:0 0 10px;color:var(--gold);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;font-size:15px;">Detalle — stack de herramientas IA ($2.500.000/mes)</h4>
+      <table>
+        <thead><tr><th>Herramienta</th><th class="num">Costo mensual</th></tr></thead>
+        <tbody>
+          <tr><td>Claude o ChatGPT</td><td class="num">USD 100</td></tr>
+          <tr><td>Higgsfield</td><td class="num">USD 129</td></tr>
+          <tr><td>Gemini</td><td class="num">USD 20</td></tr>
+          <tr><td>Plan Shopify</td><td class="num">USD 39</td></tr>
+          <tr><td>Presupuesto libre (herramientas adicionales)</td><td class="num">Resto hasta $2.500.000 COP</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- NOTA: TIENDA -->
+  <section id="tienda">
+    <div class="sec-tab"><span class="badge badge-note">Fase futura</span></div>
+    <h3 style="font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.04em;font-size:26px;font-weight:700;color:var(--cream-dim);margin:6px 0 4px;">Tienda Hitch</h3>
+    <p class="sec-desc">Emblema físico aspiracional de la marca. Se mantiene como oportunidad de expansión futura — no está incluida en el capital requerido de esta ronda. Rubros ya definidos, costeo pendiente.</p>
+    <div class="card">
+      <p class="pill">Arriendo x 5 meses</p><p class="pill">Capital de trabajo x 5 meses</p><p class="pill">Aviso exterior</p><p class="pill">Diseño arquitectónico</p><p class="pill">Remodelación y acabados</p><p class="pill">Piso de lujo</p><p class="pill">Iluminación LED</p><p class="pill">Mobiliario a medida</p><p class="pill">Mostrador y caja</p><p class="pill">Espejos y decoración de marca</p><p class="pill">Aire acondicionado</p><p class="pill">Sistema de sonido ambiental</p><p class="pill">Sistema de seguridad y cámaras</p><p class="pill">Computador, impresora y sistema post-venta</p>
+    </div>
+  </section>
+
+  <!-- USO DE FONDOS -->
+  <section id="total">
+    <h2 class="sec-title">Uso de fondos</h2>
+    <p class="sec-desc">Suma de los siete pilares de inversión. No incluye Tienda Hitch (fase futura).</p>
+
+    <div class="total-hero">
+      <div class="label">Capital total requerido</div>
+      <div class="amount">$441.204.050</div>
+      <div class="sub">Sistema de producción + Hitch x Wolf + Colecciones propias + Línea básica (×30) + Showroom + Stands + Marketing</div>
+    </div>
+
+    <table>
+      <thead><tr><th>Componente</th><th class="num">Monto (COP)</th></tr></thead>
+      <tbody>
+        <tr><td>Sistema de Producción (maquinaria + equipo de trabajo)</td><td class="num">$125.590.000</td></tr>
+        <tr><td>Colecciones propias Hitch (Gangsta Life + Hitch Woman)</td><td class="num">$58.605.850</td></tr>
+        <tr><td>Línea Básica (escenario × 30)</td><td class="num">$69.768.600</td></tr>
+        <tr><td>Showroom Sabaneta 34</td><td class="num">$51.000.000</td></tr>
+        <tr><td>Stands Hitch (15)</td><td class="num">$30.000.000</td></tr>
+        <tr><td>Colección Hitch x Wolf (1 drop × 30)</td><td class="num">$56.739.600</td></tr>
+        <tr><td>Sistema de Marketing</td><td class="num">$49.500.000</td></tr>
+        <tr class="total"><td>Capital total requerido</td><td class="num">$441.204.050</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- RETORNO ESPERADO -->
+  <section id="retorno">
+    <h2 class="sec-title">Retorno esperado</h2>
+    <p class="sec-desc">Proyección de potencial de retorno sobre el costo de producción de la Línea Básica y las Colecciones propias, aplicando los multiplicadores de conversión (costo → precio de venta) que maneja actualmente la marca. Mueve las barras para simular distintos escenarios de rendimiento. La Colección Hitch x Wolf no entra en esta proyección: los precios de venta de esa alianza los fija el dueño de la colección, no Hitch Mindset.</p>
+
+    <div class="card">
+      <div class="slider-row">
+        <div class="slider-label"><span>Multiplicador Línea Básica</span><span class="slider-value" id="valBasica">× 2.2</span></div>
+        <input type="range" class="mult-slider" id="sliderBasica" min="1.5" max="3.5" step="0.1" value="2.2">
+        <div class="slider-scale"><span>1.5</span><span>3.5</span></div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-label"><span>Multiplicador Colecciones (Gangsta Life + Hitch Woman)</span><span class="slider-value" id="valColecciones">× 2.6</span></div>
+        <input type="range" class="mult-slider" id="sliderColecciones" min="1.5" max="3.5" step="0.1" value="2.6">
+        <div class="slider-scale"><span>1.5</span><span>3.5</span></div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Línea / colección</th><th class="num">Costo de producción</th><th class="num">Multiplicador</th><th class="num">Retorno potencial (ventas)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Línea Básica (catálogo permanente)</td><td class="num">$69.768.600</td><td class="num" id="multBasicaCell">× 2.2</td><td class="num" id="retBasica">$153.490.920</td></tr>
+        <tr><td>Gangsta Life</td><td class="num">$29.795.350</td><td class="num" id="multGangstaCell">× 2.6</td><td class="num" id="retGangsta">$77.467.910</td></tr>
+        <tr><td>Hitch Woman</td><td class="num">$28.810.500</td><td class="num" id="multHitchWomanCell">× 2.6</td><td class="num" id="retHitchWoman">$74.907.300</td></tr>
+        <tr class="total"><td>Total proyectado</td><td class="num">$128.374.450</td><td class="num">—</td><td class="num" id="retTotal">$305.866.130</td></tr>
+      </tbody>
+    </table>
+
+    <div class="total-hero">
+      <div class="label">Ganancia neta proyectada</div>
+      <div class="amount" id="netGain">$177.491.680</div>
+      <div class="sub" id="netGainSub">Retorno potencial en ventas ($305.866.130) menos el costo de producción de Línea Básica y Colecciones propias ($128.374.450) — equivalente a un múltiplo de ~2.38× sobre el costo.</div>
+    </div>
+
+    <p class="foot-note">Estos multiplicadores reflejan el potencial de retorno del proyecto sobre el costo de producto, no una utilidad neta del proyecto: no incluyen la inversión en Sistema de Producción, Showroom, Stands, Marketing ni la Colección Hitch x Wolf. Cifras sujetas a la estrategia comercial y de precios vigente al momento de cada lanzamiento.</p>
+  </section>
+
+</div>
+
+<div class="stitch-thick"></div>
+<footer>Hitch Mindset · Memorando de Inversión — Proyecto Hitch · Documento confidencial</footer>
+
+<script>
+(function(){
+  var COST_BASICA = 69768600;
+  var COST_GANGSTA = 29795350;
+  var COST_HITCHWOMAN = 28810500;
+  var COST_TOTAL = COST_BASICA + COST_GANGSTA + COST_HITCHWOMAN;
+
+  var sliderBasica = document.getElementById('sliderBasica');
+  var sliderColecciones = document.getElementById('sliderColecciones');
+
+  function fmt(n){
+    return '$' + Math.round(n).toLocaleString('es-CO');
+  }
+
+  function trackFill(el){
+    var min = parseFloat(el.min), max = parseFloat(el.max), val = parseFloat(el.value);
+    var pct = (val - min) / (max - min) * 100;
+    el.style.background = 'linear-gradient(to right, var(--gold) ' + pct + '%, var(--line) ' + pct + '%)';
+  }
+
+  function update(){
+    var mBasica = parseFloat(sliderBasica.value);
+    var mColecciones = parseFloat(sliderColecciones.value);
+
+    document.getElementById('valBasica').textContent = '× ' + mBasica.toFixed(1);
+    document.getElementById('valColecciones').textContent = '× ' + mColecciones.toFixed(1);
+    document.getElementById('multBasicaCell').textContent = '× ' + mBasica.toFixed(1);
+    document.getElementById('multGangstaCell').textContent = '× ' + mColecciones.toFixed(1);
+    document.getElementById('multHitchWomanCell').textContent = '× ' + mColecciones.toFixed(1);
+
+    var retBasica = COST_BASICA * mBasica;
+    var retGangsta = COST_GANGSTA * mColecciones;
+    var retHitchWoman = COST_HITCHWOMAN * mColecciones;
+    var retTotal = retBasica + retGangsta + retHitchWoman;
+    var netGain = retTotal - COST_TOTAL;
+    var multiple = retTotal / COST_TOTAL;
+
+    document.getElementById('retBasica').textContent = fmt(retBasica);
+    document.getElementById('retGangsta').textContent = fmt(retGangsta);
+    document.getElementById('retHitchWoman').textContent = fmt(retHitchWoman);
+    document.getElementById('retTotal').textContent = fmt(retTotal);
+    document.getElementById('netGain').textContent = fmt(netGain);
+    document.getElementById('netGainSub').textContent =
+      'Retorno potencial en ventas (' + fmt(retTotal) + ') menos el costo de producción de Línea Básica y Colecciones propias (' + fmt(COST_TOTAL) + ') — equivalente a un múltiplo de ~' + multiple.toFixed(2) + '× sobre el costo.';
+
+    trackFill(sliderBasica);
+    trackFill(sliderColecciones);
+  }
+
+  sliderBasica.addEventListener('input', update);
+  sliderColecciones.addEventListener('input', update);
+  update();
+})();
+</script>
+
+</body>
+</html>
